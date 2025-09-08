@@ -1,0 +1,124 @@
+config vdom
+    edit root
+        config firewall address
+            edit "App_Server_1"
+                set subnet 10.10.10.0 255.255.255.0
+                set comment "Segmento app"
+            next
+            edit "DB_Server_A"
+                set subnet 10.20.30.0 255.255.255.0
+                set comment "Base de datos"
+            next
+        end
+
+        config firewall service custom
+            edit "SRV_TCP_443"
+                set tcp-portrange 443
+            next
+            edit "SRV_TCP_8080"
+                set tcp-portrange 8080
+            next
+            edit "SRV_UDP_4500"
+                set udp-portrange 4500
+            next
+            edit "SRV_TCP_UDP_1407"
+                set tcp-portrange 1407
+                set udp-portrange 1407
+            next
+        end
+
+        config firewall policy
+            edit 1171010
+                set name "POL_117_TCP_443"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "App_Server_1"
+                set dstaddr "Chile"
+                set service "SRV_TCP_443"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171011
+                set name "POL_117_TCP_8080"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "App_Server_1"
+                set dstaddr "DB_Server_A"
+                set service "SRV_TCP_8080"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171012
+                set name "POL_117_UDP_4500"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "all"
+                set service "SRV_UDP_4500"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171013
+                set name "POL_117_TCP_UDP_1407"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_1407"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+        end
+
+        config firewall policy
+            move 1171010 before 1171005
+            move 1171011 before 1171010
+            move 1171012 before 1171011
+            move 1171013 before 1171012
+        end
+    next
+end

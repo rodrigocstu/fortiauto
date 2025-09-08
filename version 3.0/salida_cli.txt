@@ -1,0 +1,194 @@
+config vdom
+    edit root
+        config firewall service custom
+            edit "SRV_TCP_UDP_8080"
+                set tcp-portrange 8080
+                set udp-portrange 8080
+            next
+            edit "SRV_TCP_UDP_1337"
+                set tcp-portrange 1337
+                set udp-portrange 1337
+            next
+            edit "SRV_TCP_UDP_4000"
+                set tcp-portrange 4000
+                set udp-portrange 4000
+            next
+            edit "SRV_TCP_UDP_8181"
+                set tcp-portrange 8181
+                set udp-portrange 8181
+            next
+            edit "SRV_TCP_UDP_2121"
+                set tcp-portrange 2121
+                set udp-portrange 2121
+            next
+            edit "SRV_TCP_UDP_2222"
+                set tcp-portrange 2222
+                set udp-portrange 2222
+            next
+            edit "SRV_TCP_UDP_2323"
+                set tcp-portrange 2323
+                set udp-portrange 2323
+            next
+        end
+
+        config firewall policy
+            edit 1171010
+                set name "POL_117_TCP_UDP_8080"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_8080"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171011
+                set name "POL_117_TCP_UDP_1337"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_1337"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171012
+                set name "POL_117_TCP_UDP_4000"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_4000"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171013
+                set name "POL_117_TCP_UDP_8181"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_8181"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171014
+                set name "POL_117_TCP_UDP_2121"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_2121"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171015
+                set name "POL_117_TCP_UDP_2222"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_2222"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+            edit 1171016
+                set name "POL_117_TCP_UDP_2323"
+                set srcintf "DIBAM_CPD"
+                set dstintf "Internet"
+                set srcaddr "all"
+                set dstaddr "Chile"
+                set service "SRV_TCP_UDP_2323"
+                set action accept
+                set schedule "always"
+                set utm-status enable
+                set profile-protocol-options "custom-default"
+                set ssl-ssh-profile "certificate-inspection AIC"
+                set av-profile "Basico_Flow"
+                set webfilter-profile "Basico_ID117"
+                set dnsfilter-profile "default"
+                set application-list "Basico"
+                set logtraffic all
+                set nat enable
+                set ippool enable
+                set poolname "186.67.125.2"
+            next
+        end
+
+        config firewall policy
+            move 1171010 before 1171005
+            move 1171011 before 1171010
+            move 1171012 before 1171011
+            move 1171013 before 1171012
+            move 1171014 before 1171013
+            move 1171015 before 1171014
+            move 1171016 before 1171015
+        end
+    next
+end

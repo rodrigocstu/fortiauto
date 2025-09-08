@@ -1,0 +1,3 @@
+address,subnet,comment
+App_Server_1,10.10.10.0/24,Segmento app
+DB_Server_A,10.20.30.0 255.255.255.0,Base de datos

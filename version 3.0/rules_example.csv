@@ -1,0 +1,5 @@
+service,port,protocol,srcaddr,dstaddr,name
+SRV_TCP_443,,,App_Server_1,Chile,
+,8080,TCP,App_Server_1,DB_Server_A,
+SRV_UDP_4500,,,all,all,
+,1407,TCP_UDP,all,Chile,
